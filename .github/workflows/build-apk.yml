@@ -15,11 +15,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
-      - name: Install Gradle if missing & build APK
+      - name: Configure Android SDK & Build APK
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
+          ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
         run: |
-          export ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}
           if [ ! -f ./gradlew ]; then
             gradle wrapper --gradle-version 8.7
           fi
